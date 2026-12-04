@@ -1,7 +1,6 @@
 import streamlit as st
 import skops.io as sio
 import pandas as pd
-from sklearn.pipeline import Pipeline as sklPipeline
 
 st.set_page_config(
     page_title="Student's Depression Detection System with Machine Learning",
