@@ -1,6 +1,7 @@
 import streamlit as st
 import skops.io as sio
 import pandas as pd
+from sklearn.pipeline import Pipeline as sklPipeline
 
 st.set_page_config(
     page_title="Student's Depression Detection System with Machine Learning",
@@ -8,24 +9,15 @@ st.set_page_config(
 )
 
 # Import model
-depression_model = sio.load(r"model\depression_pipeline.skops")
+depression_model_pipe = sio.load(r"model\depression_pipeline.skops")
 
 # Title
 st.image(
     image='img/banner2.png'
 )
-st.title("Student's Depression Detection System")
+st.title("College Student's Depression Detection System")
 st.subheader('Supported with Machine Learning')
 st.divider()
-
-# Minta Inputan
-# """
-# List Inputan
-# cat_col_OHE = ['Gender', 'Relationship_status', 'Marital_status', 'Living_style', 'friend_circle', 'Home_division']
-# cat_col_ORD = ['Health_condition', 'Family_background']
-# num_col = ['Age', 'Current_semester', 'CGPA', 'Cost_without_study']
-
-# """
 
 st.subheader('Input Your Data Below')
 
@@ -109,7 +101,39 @@ friends = st.selectbox(
 
 st.divider()
 
-st.write('**C. Medical Background**')
+st.write('**C. Education Background**')
+# Current Semester
+curr_smt = st.number_input(
+    label='Current Semester',
+    min_value=0,
+    max_value=13,
+    value=None,
+    placeholder='Type your current semester...'
+)
+
+# CGPA
+curr_gpa = st.number_input(
+    label='Current GPA',
+    min_value=1.00,
+    max_value=4.00,
+    value=None,
+    placeholder='Type your current GPA (exp: 3.76)...'
+    
+)
+
+st.divider()
+
+st.write('**D. Spending Background per-Month ($)**')
+cost_without_study = st.number_input(
+    label='Spending Cost without Study',
+    min_value=0,
+    value=None,
+    placeholder='Your spending cost without study (exp: 35000)...'
+)
+
+st.divider()
+
+st.write('**E. Medical Background**')
 # Health Condition
 healthness = st.selectbox(
     label='Health Condition',
@@ -119,3 +143,33 @@ healthness = st.selectbox(
 )
 
 st.divider()
+
+# Main System Machine Learning
+
+if st.button('Predict Now'):
+    data_df = pd.DataFrame([{
+        'Gender': gender,
+        'Age': age,
+        'Family_background': fam_bg,
+        'Relationship_status': relship_statues,
+        'Marital_status': marital,
+        'Living_style': living_style,
+        'Current_semester': curr_smt,
+        'CGPA': curr_gpa,
+        'friend_circle': friends,
+        'Health_condition': healthness,
+        'Cost_without_study': cost_without_study,
+        'Home_division': home_div
+    }])
+
+    # prediction
+    prediction = depression_model_pipe.predict(data_df)
+    result = prediction[0]
+    st.success(f'Succes to predict with result = {result}')
+    if result == 1:
+        st.write('✅ Predicted **DEPRESSED**')
+    elif result == 0:
+        st.write('⚠️ Predicted **NOT DEPRESSED**')
+    else:
+        st.write('😢 Oops! Something must wrong 0_0')
+
