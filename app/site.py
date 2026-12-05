@@ -1,5 +1,5 @@
 import streamlit as st
-import skops.io as sio
+import joblib
 import pandas as pd
 
 st.set_page_config(
@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 # Import model
-depression_model_pipe = sio.load(r"model\depression_pipeline_tree.skops", trusted=["sklearn.tree._tree.Tree"])
+depression_model_pipe = joblib.load(r"model\depression_pipeline_tree_model.pkl")
 
 # Title
 st.image(
