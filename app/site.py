@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 # Import model
-depression_model_pipe = sio.load(r"model\depression_pipeline.skops")
+depression_model_pipe = sio.load(r"model\depression_pipeline_tree.skops", trusted=["sklearn.tree._tree.Tree"])
 
 # Title
 st.image(
@@ -136,6 +136,14 @@ st.divider()
 
 # Main System Machine Learning
 
+@st.dialog("Your Prediction Results")
+def show_details(item, img, messege):
+    st.write(item)
+    st.image(img)
+    st.divider()
+    st.write('**Messege for you:**')
+    st.write(messege)
+
 if st.button('Predict Now'):
     data_df = pd.DataFrame([{
         'Gender': gender,
@@ -154,11 +162,15 @@ if st.button('Predict Now'):
     # prediction
     prediction = depression_model_pipe.predict(data_df)
     result = prediction[0]
-    st.success(f'Succes to predict with result = {result}')
+    st.success(f'Prediction Succes')
+
+    dep = "It's okay not to be okay. Kamu tidak harus menghadapi semuanya sendirian, jangan ragu untuk bercerita kepada orang yang kamu percaya atau mencari bantuan profesional. Ingat, kamu berharga, dan selalu ada harapan untuk merasa lebih baik."
+    no_dep = "Teruslah menjaga dirimu dan kesehatan mentalmu. Jangan lupa, kamu tetap berhak untuk beristirahat, bercerita, dan mencari dukungan ketika keadaan terasa berat. Keep smiling, you deserve happiness!"
     if result == 1:
-        st.write('✅ Predicted **DEPRESSED**')
+        show_details('⚠️ Predicted **DEPRESSED**', 'img/depression.png', dep)
     elif result == 0:
-        st.write('⚠️ Predicted **NOT DEPRESSED**')
+        show_details('✅ Predicted **NOT DEPRESSED**', 'img/no_depression.png', no_dep)
     else:
         st.write('😢 Oops! Something must wrong 0_0')
+
 
