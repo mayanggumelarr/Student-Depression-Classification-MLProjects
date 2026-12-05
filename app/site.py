@@ -46,15 +46,6 @@ age = st.number_input(
     placeholder='Type your age...'
 )
 
-# Home Division
-home_div = st.selectbox(
-    label='Home Division',
-    options=['Khulna', 'Dhaka', 'Barisal', 'Mymensingh', 'Rajshahi', 'Chittagong', 'Sylhet',
- 'Rangpur'],
- index=None,
- placeholder='Select your home division...'
-)
-
 st.divider()
 st.write('**B. Social Background**')
 
@@ -157,8 +148,7 @@ if st.button('Predict Now'):
         'CGPA': curr_gpa,
         'friend_circle': friends,
         'Health_condition': healthness,
-        'Cost_without_study': cost_without_study,
-        'Home_division': home_div
+        'Cost_without_study': cost_without_study
     }])
 
     # prediction
