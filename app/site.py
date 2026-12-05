@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
 import pandas as pd
+from pathlib import Path
 
 st.set_page_config(
     page_title="Student's Depression Detection System with Machine Learning",
@@ -8,7 +9,9 @@ st.set_page_config(
 )
 
 # Import model
-depression_model_pipe = joblib.load(r"model\depression_pipeline_tree_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent  # folder root repo
+model_path = BASE_DIR / "model" / "depression_pipeline_tree_model.pkl"
+depression_model_pipe = joblib.load(model_path)
 
 # Title
 st.image(
